@@ -99,15 +99,15 @@ window_size=10
 
 rotation_error = []
 translation_error = []
-for start_index in tqdm(range(50)):
+for start_index in tqdm(range(10)):
     image_paths = images[start_index:start_index+window_size]    
     gt_pose = gt_poses[start_index:start_index+window_size]
     model_predict_pose = model_infer(image_paths)
     gt_pose = convert_ego(gt_pose)
-    print(f"gt_pose : {gt_pose}")
-    print(f"model_predict_pose : {model_predict_pose}")
-
+    #print(f"gt_pose : {gt_pose}")
+    #print(f"model_predict_pose : {model_predict_pose}")
     rotation_mean_deg, translation_mean_meter = compare(gt_pose, model_predict_pose)
+    print(f"Index : {start_index}, rotation:{rotation_mean_deg}, translation:{translation_mean_meter}")
     rotation_error.append(rotation_mean_deg)
     translation_error.append(translation_mean_meter)
 
